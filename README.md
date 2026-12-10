@@ -11,7 +11,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `cifar10_tutorial.ipynb` | PyTorch 官方教程 *Training a Classifier*，已在 Jupyter 中完整运行，代码单元带有执行输出 |
+| `cifar10_tutorial.ipynb` | PyTorch 官方教程 *Training a Classifier*，已完整运行，代码单元带有执行输出 |
 | `cifar_net.pt` | 训练 2 轮后保存的网络权重（`state_dict`） |
 | `LICENSE` | 上游 PyTorch Tutorials 的 BSD 许可证 |
 | `README.md` | 本文件 |
@@ -25,13 +25,36 @@
 
 ## 主要结果
 
-<!-- 运行完成后填写 -->
+训练 2 轮（每轮 12,500 个小批次，每批 4 张）后，窗口平均损失从 2.220 降到 1.332：
+
+| 轮次 | 批次 | 平均损失 |
+| --- | --- | --- |
+| 1 | 2,000 | 2.220 |
+| 1 | 12,000 | 1.544 |
+| 2 | 2,000 | 1.454 |
+| 2 | 12,000 | 1.332 |
+
+全测试集（10,000 张）准确率 **53%**，远高于 10 类均匀猜测的 10%。
+
+各类准确率：
+
+| 类别 | 准确率 | 类别 | 准确率 |
+| --- | --- | --- | --- |
+| car（汽车） | 76.4 % | frog（蛙） | 66.1 % |
+| ship（船） | 71.3 % | horse（马） | 59.1 % |
+| truck（卡车） | 58.7 % | dog（狗） | 54.0 % |
+| cat（猫） | 45.9 % | plane（飞机） | 45.7 % |
+| deer（鹿） | 37.2 % | bird（鸟） | 22.3 % |
+
+第一批 4 张测试图的真实类别是 cat / ship / ship / plane，预测为 cat / car / ship / ship，
+即 3 张正确、1 张把船判成了卡车。4 张里错 1 张就是 25 个百分点，说明小样本不能代表整体表现。
 
 ## 运行环境
 
-- Python 3.13，PyTorch 2.14.1，torchvision 0.29.1（CPU）
+- Python 3.13，PyTorch 2.15.0+cpu，torchvision 0.29.2（CPU）
 - 运行方式：在仓库根目录执行 `jupyter notebook`，打开 `cifar10_tutorial.ipynb` 后 Run All。
 - 首次运行会自动把 CIFAR-10 下载到 `./data`（约 163 MB），该目录不入库。
+- 因在 Windows 上运行，两个 `DataLoader` 的 `num_workers` 已由 2 改为 0（教程中提示了该平台的注意事项）。
 
 ## 来源
 

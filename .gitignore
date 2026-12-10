@@ -1,0 +1,7 @@
+# 数据集：按作业要求不入库
+data/
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
